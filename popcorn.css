@@ -1,0 +1,611 @@
+/* ============================================================
+   爆米花影院 · 样式（v1.74.0）
+   ------------------------------------------------------------
+   独立样式表，只在 #popcornRoot 与 .pc-player 内生效，不改写任何既有规则。
+   儿童友好：大字、圆角、糖果色海报卡、主题色实底按钮、无细碎文字。
+   兼容老 WebView：不用 :is() / :where() / inset / aspect-ratio 简写依赖。
+   ============================================================ */
+
+/* v1.82.0：学习乐园导航图标改为根目录 popcorn-icon.webp（与其它模块同一套 3D 图标）。
+   旧版这里是 24px 的 🍿 emoji span，导致侧栏这一项比别项矮、文字也没对齐，现已删除。 */
+
+#popcornRoot { display: block; }
+.popcorn-app { max-width: 1280px; margin: 0 auto; padding: 4px 2px 40px; color: #233b31; }
+
+/* v1.73.0：顶部横幅已删除，操作条 / 海报墙直接从顶部开始 */
+.pc-src-err {
+  margin: 0 0 16px; padding: 12px 16px; border-radius: 16px;
+  background: #fff4ef; border: 2px solid #ffc9b5; color: #8a3a1e;
+  font-size: 14px; line-height: 1.6;
+}
+.pc-src-err-title { font-weight: 900; margin-bottom: 4px; }
+.pc-src-err-item { font-size: 13px; word-break: break-all; }
+.pc-src-err-item b { font-weight: 800; }
+
+/* ---------- 工具条 ---------- */
+.pc-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 14px; margin-bottom: 18px;
+  background: rgba(255, 255, 255, .72); border: 2px solid rgba(120, 190, 155, .28);
+  border-radius: 16px;
+}
+.pc-search { flex: 1 1 240px; }
+.pc-search input {
+  width: 100%; box-sizing: border-box; padding: 9px 14px;
+  border: 2px solid rgba(90, 160, 125, .35); border-radius: 12px;
+  font-size: 15px; color: #234; background: #fff;
+}
+.pc-select, .pc-switch { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.pc-select select {
+  padding: 8px 10px; border: 2px solid rgba(90, 160, 125, .35); border-radius: 12px;
+  font-size: 14px; background: #fff; color: #234;
+}
+.pc-switch input { width: 18px; height: 18px; accent-color: #43bfa6; }
+.pop-act { white-space: nowrap; }
+.pc-toolbar .btn { border-radius: 12px !important; font-weight: 800; }
+
+/* ---------- 海报墙 ---------- */
+.pc-wall {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; align-items: start;
+}
+.pc-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  border-radius: 18px; background: #fff;
+  border: 2px solid rgba(120, 190, 155, .25);
+  box-shadow: 0 6px 16px rgba(50, 90, 72, .12);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.pc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(50, 90, 72, .18); }
+.pc-art { position: relative; width: 100%; height: 0; padding-bottom: 58%; overflow: hidden; }
+.pc-art .pc-poster, .pc-art .pc-ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pc-art .pc-poster { object-fit: cover; display: block; }
+.pc-ph { display: flex; align-items: center; justify-content: center; }
+.pc-ph-emoji { font-size: 58px; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .16)); }
+.pc-play {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); color: #e08a2f;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; padding-left: 3px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+}
+.pc-info { padding: 10px 12px 12px; }
+.pc-info h4 {
+  margin: 0 0 4px; font-size: 16px; font-weight: 900; line-height: 1.25; color: #1f3b2e;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pc-meta { font-size: 12px; font-weight: 700; color: #4a8f6e; margin-bottom: 4px; }
+.pc-desc { margin: 0 0 6px; font-size: 12.5px; line-height: 1.4; color: #547064; }
+.pc-src {
+  display: inline-block; font-size: 11px; font-weight: 700; color: #6b8f7d;
+  background: rgba(90, 160, 125, .12); padding: 2px 8px; border-radius: 999px;
+}
+
+/* ---------- 空状态 / 页脚 ---------- */
+.pc-empty {
+  grid-column: 1 / -1; padding: 32px 20px; text-align: center;
+  border: 2px dashed rgba(120, 190, 155, .4); border-radius: 18px;
+  background: rgba(255, 255, 255, .55); color: #3d6152; font-size: 15px; line-height: 1.7;
+}
+.pc-empty code { background: rgba(60, 120, 90, .1); padding: 1px 6px; border-radius: 6px; }
+.pc-foot { margin-top: 22px; text-align: center; font-size: 12px; color: #7a9a8a; line-height: 1.6; }
+
+/* ---------- 片源表单弹窗 ---------- */
+.pc-form { max-height: 62vh; overflow: auto; }
+.pc-types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.pc-type {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 9px 12px; text-align: left; cursor: pointer;
+  border: 2px solid rgba(120, 190, 155, .3); border-radius: 12px; background: #fff;
+}
+.pc-type.active { border-color: #43bfa6; background: rgba(67, 191, 166, .1); }
+.pc-type-label { font-size: 14px; font-weight: 800; color: #234; }
+.pc-type small { font-size: 11px; color: #6b8f7d; line-height: 1.3; }
+.pc-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #335; }
+.pc-field input, .pc-field select {
+  padding: 9px 11px; border: 2px solid rgba(90, 160, 125, .3); border-radius: 10px;
+  font-size: 14px; background: #fff; color: #234; box-sizing: border-box;
+}
+.pc-static { padding: 9px 11px; background: rgba(90, 160, 125, .08); border-radius: 10px; font-weight: 600; color: #547064; }
+.pc-note { font-size: 12px; line-height: 1.6; color: #547064; background: rgba(90, 160, 125, .08); padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; }
+
+/* ---------- 播放器（独立 overlay，不受整树重绘影响） ---------- */
+.pc-player {
+  position: fixed; z-index: 99999; left: 0; top: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(12, 22, 18, .96); padding: 18px; box-sizing: border-box;
+}
+.pc-player-top {
+  width: 100%; max-width: 1100px; display: flex; align-items: center; justify-content: space-between;
+  color: #fff; margin-bottom: 10px;
+}
+.pc-player-title { font-size: 18px; font-weight: 800; }
+.pc-player-close {
+  width: 38px; height: 38px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 255, 255, .16); color: #fff; font-size: 24px; line-height: 1;
+}
+.pc-video { width: 100%; max-width: 1100px; max-height: 72vh; background: #000; border-radius: 12px; outline: none; }
+.pc-player-foot {
+  width: 100%; max-width: 1100px; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; color: #bfe6d4; margin-top: 10px; font-size: 13px;
+}
+.pc-decode { font-weight: 700; }
+.pc-player-actions .btn { border-radius: 10px !important; }
+
+/* ---------- 平板 / 大屏 ---------- */
+@media (min-width: 1100px) {
+  .pc-wall { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+}
+@media (max-width: 720px) {
+  .pc-types { grid-template-columns: 1fr; }
+  .pc-wall { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pc-info h4 { font-size: 14px; }
+}
+
+/* ---------- v1.71.0：家长端片源表单（对齐网易爆米花字段） ---------- */
+.pc-req { color: #e0603b; margin-left: 3px; font-weight: 900; }
+.pc-pass-row { display: flex; align-items: center; gap: 6px; }
+.pc-pass-row input { flex: 1 1 auto; min-width: 0; }
+.pc-eye {
+  flex: 0 0 42px; height: 40px; border: 2px solid rgba(90,160,125,.3);
+  border-radius: 10px; background: #fff; font-size: 17px; cursor: pointer; color: #4a8f6e;
+}
+.pc-paste { margin: 4px 0 8px; }
+.pc-paste textarea {
+  width: 100%; box-sizing: border-box; min-height: 84px; padding: 10px 12px;
+  border: 2px solid rgba(90,160,125,.3); border-radius: 12px; resize: vertical;
+  font-size: 13px; line-height: 1.6; color: #234; background: #fff;
+}
+.pc-paste .btn { margin-top: 6px; }
+.pc-paste.folded textarea { display: none; }
+.pc-smart {
+  display: block; margin: 0 0 10px auto; padding: 2px 4px; border: 0;
+  background: none; color: #3f9c82; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.pc-form .btn:disabled { opacity: .45; cursor: not-allowed; }
+.pc-srcbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -6px 0 16px; }
+.pc-srcbar-label { font-size: 13px; font-weight: 800; color: #4a8f6e; }
+.pc-src-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px 4px 12px;
+  border-radius: 999px; background: rgba(67,191,166,.13); color: #24503c;
+  font-size: 13px; font-weight: 800;
+}
+.pc-src-chip.off { opacity: .55; }
+.pc-src-chip button {
+  width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.75); color: #3f9c82; font-size: 13px; font-weight: 900; cursor: pointer;
+}
+@media (max-width: 720px) {
+  .pc-srcbar { margin-bottom: 12px; }
+  .pc-paste textarea { min-height: 72px; font-size: 12px; }
+}
+
+/* ---------- v1.72.0：家长端只保留管理按钮，筛选条已删除 ---------- */
+.pc-toolbar.pc-actions { justify-content: flex-end; gap: 8px; padding: 10px 14px; margin-bottom: 14px; }
+
+/* ---------- v1.72.0：爆米花弹窗改成干净的白色圆角卡片 ----------
+   旧版复用 app.js 的绿板相框（dialog-frame 背景 + 按绿板内区写死的 inset），
+   结果一打开是整张空相框、表单还会溢出相框压到装饰图案上。
+   这里完全脱离相框：卡片白底圆角、固定最大高度，头部 / 内容 / 底部三段式，
+   内容区独立滚动，任何屏高都不会顶出卡片。 */
+#modalBackdrop .modal-card.pc-big-modal {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 94vw !important;
+  max-width: 660px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 90vh !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  background: #fff !important;
+  background-image: none !important;
+  border-radius: 24px !important;
+  box-shadow: 0 26px 70px rgba(18, 52, 42, .34), 0 0 0 1px rgba(120, 190, 155, .25) !important;
+  filter: none !important;
+  overflow: hidden !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+#modalBackdrop .modal-card.pc-big-modal::before,
+#modalBackdrop .modal-card.pc-big-modal::after { display: none !important; content: none !important; }
+
+#modalBackdrop .modal-card.pc-big-modal .modal-inner,
+#modalBackdrop .modal-card.pc-big-modal .modal-inner.form-modal {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important; right: auto !important; bottom: auto !important; left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: 90vh !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  overflow: hidden !important;
+  z-index: 2 !important;
+}
+
+/* 头部：标题在左，关闭键在右 */
+#modalBackdrop .modal-card.pc-big-modal .modal-top {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 16px 20px 12px !important;
+  border-bottom: 1px solid #e6f2ec !important;
+  background: #fff !important;
+  text-align: left !important;
+}
+#modalBackdrop .modal-card.pc-big-modal .modal-top h3 {
+  margin: 0 !important;
+  font-size: 19px !important;
+  line-height: 1.3 !important;
+  font-weight: 900 !important;
+  text-align: left !important;
+  color: #1f3b2e !important;
+}
+#modalBackdrop .modal-card.pc-big-modal .modal-close {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #eef7f2 !important;
+  color: #3d6152 !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+/* 内容区：唯一滚动区域，不写死高度 */
+#modalBackdrop .modal-card.pc-big-modal .modal-body,
+#modalBackdrop .modal-card.pc-big-modal .modal-body.pc-form {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block !important;
+  padding: 14px 20px 8px !important;
+  margin: 0 !important;
+  text-align: left !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 94, 78, .35) transparent;
+}
+#modalBackdrop .modal-card.pc-big-modal .pc-form { max-height: none !important; }
+#modalBackdrop .modal-card.pc-big-modal input,
+#modalBackdrop .modal-card.pc-big-modal textarea,
+#modalBackdrop .modal-card.pc-big-modal select,
+#modalBackdrop .modal-card.pc-big-modal .pc-static,
+#modalBackdrop .modal-card.pc-big-modal .pc-field,
+#modalBackdrop .modal-card.pc-big-modal .pc-note,
+#modalBackdrop .modal-card.pc-big-modal .pc-type { text-align: left !important; }
+#modalBackdrop .modal-card.pc-big-modal .pc-types { gap: 8px; margin-bottom: 10px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-form.pc-chosen .pc-types { grid-template-columns: 1fr; margin-bottom: 6px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-form.pc-chosen .pc-types .pc-type:not(.active) { display: none; }
+#modalBackdrop .modal-card.pc-big-modal .pc-type { padding: 8px 10px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-field { margin-bottom: 7px; gap: 3px; font-size: 12px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-field input,
+#modalBackdrop .modal-card.pc-big-modal .pc-field select { padding: 7px 10px; font-size: 13px; width: 100%; }
+#modalBackdrop .modal-card.pc-big-modal .pc-eye { height: 34px; flex-basis: 38px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-paste { margin: 2px 0 6px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-paste textarea { min-height: 58px; padding: 6px 9px; font-size: 12px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-note { font-size: 11.5px; padding: 7px 9px; margin-bottom: 6px; line-height: 1.5; }
+#modalBackdrop .modal-card.pc-big-modal .pc-smart { margin-bottom: 6px; }
+#modalBackdrop .modal-card.pc-big-modal .pc-smart.pc-change { margin: 0 0 8px; font-size: 12px; }
+
+/* 底部：按钮靠右 */
+#modalBackdrop .modal-card.pc-big-modal .modal-foot {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 20px 16px !important;
+  border-top: 1px solid #eef6f2 !important;
+  background: #fff !important;
+}
+#modalBackdrop .modal-card.pc-big-modal .modal-foot .btn { border-radius: 12px !important; font-weight: 800 !important; }
+#modalBackdrop .modal-card.pc-big-modal .pc-form .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (max-width: 720px) {
+  #modalBackdrop .modal-card.pc-big-modal { width: 94vw !important; max-height: 92vh !important; border-radius: 20px !important; }
+  #modalBackdrop .modal-card.pc-big-modal .modal-inner { max-height: 92vh !important; }
+  #modalBackdrop .modal-card.pc-big-modal .modal-top { padding: 14px 16px 10px !important; }
+  #modalBackdrop .modal-card.pc-big-modal .modal-body { padding: 12px 14px 6px !important; }
+  #modalBackdrop .modal-card.pc-big-modal .modal-foot { padding: 10px 14px 14px !important; }
+  #modalBackdrop .modal-card.pc-big-modal .pc-types { grid-template-columns: 1fr 1fr; }
+  #modalBackdrop .modal-card.pc-big-modal .pc-type small { display: none; }
+}
+
+/* ---------- v1.74.0：剧集分集列表（点开 Emby / Jellyfin 的 Series 卡片后弹出） ---------- */
+.pc-ep-list { display: flex; flex-direction: column; gap: 8px; }
+.pc-ep {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 11px 14px; border: 2px solid rgba(120, 190, 155, .28); border-radius: 14px;
+  background: #fff; cursor: pointer; text-align: left; font-family: inherit; box-sizing: border-box;
+}
+.pc-ep:hover, .pc-ep:active { border-color: #43bfa6; background: rgba(67, 191, 166, .08); }
+.pc-ep-idx {
+  flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff3e2; color: #e08a2f; font-size: 13px; padding-left: 2px;
+}
+.pc-ep-name { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 800; color: #1f3b2e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-ep-go { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: #3f9c82; }
+.pc-ep-tip { padding: 22px 10px; text-align: center; font-size: 14px; color: #547064; }
+@media (max-width: 720px) {
+  .pc-ep { padding: 10px 12px; gap: 9px; }
+  .pc-ep-name { font-size: 14px; }
+}
+
+/* ============================================================
+   v1.76.0 学习天地（原爆米花影院）专项
+   ① 点「观看」后视频铺满整屏 + 新增显眼的「退出全屏」按钮
+   ② 海报墙按媒体库 / 目录分类，海报改小，一屏能看到更多分类
+   ============================================================ */
+
+/* ---------- ① 全屏播放器 ---------- */
+.pc-player { padding: 0 !important; }
+.pc-video {
+  width: 100% !important; height: 100% !important;
+  max-width: none !important; max-height: none !important;
+  object-fit: contain !important; border-radius: 0 !important;
+  background: #000 !important;
+}
+.pc-player-top,
+.pc-player-foot {
+  position: absolute !important; left: 0 !important; right: 0 !important;
+  max-width: none !important; z-index: 3 !important;
+  margin: 0 !important; box-sizing: border-box !important;
+}
+.pc-player-top {
+  top: 0 !important; padding: 12px 18px 26px !important;
+  background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,0)) !important;
+}
+.pc-player-foot {
+  bottom: 0 !important; padding: 26px 18px 14px !important;
+  background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,0)) !important;
+}
+.pc-player-top .pc-player-title { color: #fff !important; text-shadow: 0 1px 3px rgba(0,0,0,.8) !important; }
+.pc-player-close { background: rgba(255,255,255,.28) !important; flex: 0 0 auto !important; }
+.pc-player-exit {
+  font-size: 15px !important; font-weight: 800 !important;
+  padding: 9px 18px !important; border-radius: 12px !important;
+  white-space: nowrap !important;
+}
+/* 全屏 API 生效时，overlay 本身也要铺满 */
+.pc-player:fullscreen, .pc-player:-webkit-full-screen { width: 100vw !important; height: 100vh !important; }
+
+/* ---------- ② 海报墙分类 + 小海报 ---------- */
+.pc-wall-area { display: block !important; }
+.pc-group { margin: 0 0 20px !important; }
+.pc-group-title {
+  display: flex !important; align-items: baseline !important; gap: 10px !important;
+  margin: 0 0 10px !important; padding: 0 2px !important;
+  font-size: 17px !important; font-weight: 900 !important; color: #1f3b2e !important;
+}
+.pc-group-title small { font-size: 12px !important; font-weight: 700 !important; color: #6b8f7d !important; }
+.pc-wall,
+.pc-wall-group {
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)) !important;
+  gap: 12px !important;
+}
+@media (min-width: 1100px) {
+  .pc-wall, .pc-wall-group { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)) !important; gap: 14px !important; }
+}
+.pc-wall-group .pc-card { border-radius: 14px !important; }
+.pc-wall-group .pc-art { padding-bottom: 72% !important; }
+.pc-wall-group .pc-info { padding: 7px 9px 9px !important; }
+.pc-wall-group .pc-info h4 { font-size: 13px !important; line-height: 1.25 !important; }
+.pc-wall-group .pc-meta { font-size: 10.5px !important; margin-bottom: 2px !important; }
+.pc-wall-group .pc-desc { display: none !important; }
+.pc-wall-group .pc-src { font-size: 10px !important; }
+.pc-wall-group .pc-play { width: 30px !important; height: 30px !important; font-size: 14px !important; right: 7px !important; bottom: 7px !important; }
+.pc-wall-group .pc-ph-emoji { font-size: 40px !important; }
+.popcorn-app { max-width: 1400px !important; padding: 4px 4px 30px !important; }
+
+/* 电脑版：海报墙自身作为可上下拖拽的滚动容器（配合 app.js 的自然方向拖拽） */
+html[data-device="desktop"] #popcornRoot {
+  height: 100% !important; max-height: 100% !important;
+  overflow-y: auto !important; overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important; overscroll-behavior: contain !important;
+}
+
+/* ============================================================
+   v1.77.0 学习天地播放器：删除底部按钮条（系统播放器 / 退出全屏），
+   只保留右上角 × 关闭；× 放大、加实底、始终浮在视频之上可点。
+   ============================================================ */
+.pc-player-foot, .pc-player-exit, .pc-decode { display: none !important; }
+.pc-player-top {
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  padding: 14px 18px 30px !important;
+  background: linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,0)) !important;
+  pointer-events: none !important;
+}
+.pc-player-top .pc-player-title { pointer-events: none !important; }
+.pc-player-close {
+  pointer-events: auto !important; cursor: pointer !important;
+  width: 48px !important; height: 48px !important; min-width: 48px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 50% !important; font-size: 30px !important; line-height: 1 !important;
+  color: #fff !important; background: rgba(20, 24, 28, .62) !important;
+  border: 2px solid rgba(255, 255, 255, .85) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45) !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.pc-player-close:active { background: rgba(255, 255, 255, .35) !important; }
+
+/* ============================================================
+   v1.78.0：海报墙「最近播放」
+   一排小海报，数量由 JS 按当前屏宽能放几张就填几张（3 / 4 / 5…），
+   卡片复用普通海报卡，加「继续播放」角标与上次进度。
+   ============================================================ */
+.pc-group.pc-recent { margin: 0 0 22px !important; }
+.pc-recent .pc-group-title { color: #1f6b4f !important; }
+.pc-recent .pc-wall-recent { margin: 0 !important; }
+.pc-card-recent { position: relative !important; }
+.pc-card-recent .pc-resume-badge {
+  position: absolute !important; left: 8px !important; top: 8px !important; z-index: 3 !important;
+  padding: 3px 10px !important; border-radius: 999px !important;
+  background: rgba(255, 126, 72, .95) !important; color: #fff !important;
+  font-size: 11px !important; font-weight: 800 !important; line-height: 1.5 !important;
+  box-shadow: 0 2px 8px rgba(150, 60, 10, .32) !important; letter-spacing: .3px !important;
+}
+.pc-card-recent .pc-resume-pos {
+  position: absolute !important; right: 8px !important; bottom: 8px !important; z-index: 3 !important;
+  padding: 2px 9px !important; border-radius: 999px !important;
+  background: rgba(18, 24, 28, .76) !important; color: #fff !important;
+  font-size: 11px !important; font-weight: 700 !important; line-height: 1.5 !important;
+}
+.pc-card-recent .pc-play { display: none !important; }
+.pc-card-recent .pc-info h4 {
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+}
+
+/* v1.79.0：片源列表来自本机备份时的说明条 */
+.pc-src-restored {
+  margin: 0 0 14px; padding: 9px 14px; border-radius: 12px;
+  background: rgba(240, 163, 58, .16); color: #8a5a12;
+  font-size: 13px; font-weight: 700; line-height: 1.5;
+  border: 1px dashed rgba(240, 163, 58, .55);
+}
+
+/* ============================================================
+   v1.80.0：播放器内「视频列表」+ 当前画质角标
+   右上角 ☰ 选集按钮滑出右侧列表，点一下即可切到同剧集的其他分集 /
+   同一片源的其他视频；列表只用纯色半透明底，不用毛玻璃，平板滚动更轻。
+   ============================================================ */
+.pc-player-q {
+  margin-left: auto !important; margin-right: 10px !important;
+  padding: 3px 10px !important; border-radius: 999px !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .5) !important;
+  color: #fff !important; font-size: 12px !important; font-weight: 800 !important;
+  letter-spacing: .5px !important; line-height: 1.5 !important;
+  pointer-events: none !important; flex: 0 0 auto !important;
+}
+.pc-player-listbtn {
+  pointer-events: auto !important; cursor: pointer !important;
+  flex: 0 0 auto !important; margin-right: 10px !important;
+  height: 48px !important; padding: 0 16px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 999px !important; border: 2px solid rgba(255, 255, 255, .85) !important;
+  background: rgba(20, 24, 28, .62) !important; color: #fff !important;
+  font-size: 15px !important; font-weight: 800 !important; white-space: nowrap !important;
+  -webkit-tap-highlight-color: transparent !important;
+  font-family: inherit !important;
+}
+.pc-player-listbtn:active { background: rgba(255, 255, 255, .35) !important; }
+
+.pc-player-list {
+  position: absolute !important; top: 74px !important; right: 0 !important; bottom: 0 !important;
+  width: min(340px, 80vw) !important; z-index: 4 !important;
+  display: flex !important; flex-direction: column !important;
+  background: rgba(14, 20, 24, .93) !important;
+  border-left: 1px solid rgba(255, 255, 255, .16) !important;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, .35) !important;
+  transform: translateX(105%) !important;
+  pointer-events: none !important;
+  transition: transform .22s ease !important;
+  will-change: auto !important;
+}
+.pc-player-list.open { transform: translateX(0) !important; pointer-events: auto !important; }
+.pc-pl-head {
+  flex: 0 0 auto !important; display: flex !important; align-items: center !important;
+  justify-content: space-between !important; gap: 10px !important;
+  padding: 12px 14px 12px 16px !important;
+  color: #fff !important; font-size: 14px !important; font-weight: 800 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .12) !important;
+}
+.pc-pl-head b { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.pc-pl-close {
+  flex: 0 0 auto !important; width: 34px !important; height: 34px !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 50% !important; border: 0 !important; cursor: pointer !important;
+  background: rgba(255, 255, 255, .18) !important; color: #fff !important;
+  font-size: 22px !important; line-height: 1 !important; font-family: inherit !important;
+}
+.pc-pl-items {
+  flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important; padding: 8px 8px 18px !important;
+  display: flex !important; flex-direction: column !important; gap: 6px !important;
+}
+.pc-pl-item {
+  flex: 0 0 auto !important; display: flex !important; align-items: center !important; gap: 9px !important;
+  width: 100% !important; text-align: left !important; cursor: pointer !important;
+  padding: 10px 12px !important; border-radius: 12px !important;
+  border: 1px solid transparent !important; background: rgba(255, 255, 255, .07) !important;
+  color: #e9f2ee !important; font-family: inherit !important; font-size: 14px !important;
+  font-weight: 700 !important; line-height: 1.35 !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.pc-pl-item:active { background: rgba(255, 255, 255, .18) !important; }
+.pc-pl-item.active {
+  background: rgba(67, 191, 166, .26) !important;
+  border-color: rgba(67, 191, 166, .75) !important; color: #fff !important;
+}
+.pc-pl-idx {
+  flex: 0 0 24px !important; text-align: center !important;
+  font-size: 12px !important; font-weight: 800 !important; color: #8fd8c6 !important;
+}
+.pc-pl-item.active .pc-pl-idx { color: #fff !important; }
+.pc-pl-name { flex: 1 1 auto !important; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+.pc-pl-item:not(.active) .pc-pl-name {
+  display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important;
+  white-space: normal !important; word-break: break-all !important;
+}
+.pc-pl-sub { flex: 0 0 auto !important; max-width: 40% !important; font-size: 11px !important; font-weight: 600 !important; color: #9fb3ab !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.pc-pl-empty { padding: 24px 12px !important; text-align: center !important; color: #9fb3ab !important; font-size: 13px !important; }
+
+/* ============================================================
+   v1.81.0：已设置片源可点击切换（家长端 / 孩子端通用）
+   片源多于一个时，点名称只看该片源；再点一次或点「全部」恢复。
+   家长端 chip 内仍带停用 / 删除按钮，孩子端只读不渲染管理按钮。
+   ============================================================ */
+.pc-src-chip.pc-src-switch {
+  cursor: pointer;
+  border: 2px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
+}
+.pc-src-chip.pc-src-switch:hover { background: rgba(67, 191, 166, .26); }
+.pc-src-chip.pc-src-switch:active { transform: scale(.96); }
+.pc-src-chip.pc-src-switch.active {
+  background: rgba(67, 191, 166, .42) !important;
+  border-color: rgba(67, 191, 166, .9) !important;
+  color: #14432f !important;
+  box-shadow: 0 2px 8px rgba(67, 191, 166, .3);
+}
+
+/* v1.84.0：影片库离线缓存提示（片源连不上但仍能看到上次保存的片名 / 选集） */
+.pc-lib-cached {
+  margin: 8px 0 10px; padding: 9px 14px; border-radius: 12px;
+  background: rgba(120, 160, 220, .14); color: var(--text-2, #5a6b7b);
+  font-size: 13px; line-height: 1.5;
+}
+
+/* ---------- v1.92.0：片源单击切换 / 双击编辑 ---------- */
+.pc-src-chip { padding: 4px 12px; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.pc-edit-type {
+  margin: 0 0 10px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(67, 191, 166, .12); color: #24503c; font-size: 12px; font-weight: 800;
+}
+#modalBackdrop .modal-card.pc-big-modal .modal-foot .pc-foot-spacer { flex: 1 1 auto; }
+#modalBackdrop .modal-card.pc-big-modal .modal-foot .btn.pc-danger { color: #c94b40 !important; }

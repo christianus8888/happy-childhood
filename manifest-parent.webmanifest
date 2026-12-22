@@ -1,0 +1,37 @@
+{
+  "name": "快乐童年 · 家长端",
+  "short_name": "快乐童年家长",
+  "description": "家长端：任务、奖励、回忆与成长记录",
+  "lang": "zh-CN",
+  "id": "./?role=parent",
+  "start_url": "./?role=parent",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e7f4ff",
+  "theme_color": "#43bfa6",
+  "categories": [
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
