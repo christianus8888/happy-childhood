@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-role="child">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#43bfa6" />
+  <title>快乐童年</title>
+
+  <!-- v1.66.0：iPad / iPhone「添加到主屏幕」按独立 App 运行（无 Safari 地址栏） -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="快乐童年" />
+  <meta name="application-name" content="快乐童年" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest?v=1.93.0" />
+
+  <link rel="icon" type="image/webp" href="assets/logo.webp?v=1.93.0" />
+  <!-- iOS 不认 webp 作主屏图标，这里必须用 png，否则主屏图标会退化成网页截图 -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png?v=1.93.0" />
+  <link rel="apple-touch-icon" sizes="167x167" href="assets/app-icon-167.png?v=1.93.0" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/app-icon-192.png?v=1.93.0" />
+  <link rel="stylesheet" href="vendor/photo-drag.css?v=1.93.0" />
+  <link rel="stylesheet" href="styles.css?v=1.93.0" />
+  <!-- v1.85.0：爆米花影院独立样式（只在 #popcornRoot / .pc-player 内生效） -->
+  <link rel="stylesheet" href="popcorn.css?v=1.93.0" />
+  <script>
+    document.documentElement.dataset.role =
+      new URLSearchParams(location.search).get('role') === 'parent' ? 'parent' : 'child';
+    // v1.66.0：iOS 会拿 manifest 的 start_url 覆盖「添加时」的地址，
+    // 用同一份清单会让家长端图标也开成孩子端，所以家长端换一份自己的清单。
+    (function () {
+      if (document.documentElement.dataset.role !== 'parent') return;
+      var link = document.querySelector('link[rel="manifest"]');
+      if (link) link.href = 'manifest-parent.webmanifest?v=1.93.0';
+    })();
+  </script>
+</head>
+<body>
+  <!-- v1.40.0：Q 弹果冻导航图标 sprite（圆润造型 + 渐变 + 白色高光，风格呼应新 logo 的金色星星 / 彩虹 / 云朵 / 铅笔 / 纸飞机） -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="qg-gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0b8" /><stop offset=".5" stop-color="#ffd562" /><stop offset="1" stop-color="#ffab2e" />
+      </linearGradient>
+      <linearGradient id="qg-mint" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d7f7df" /><stop offset="1" stop-color="#4cc785" />
+      </linearGradient>
+      <linearGradient id="qg-blue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d6efff" /><stop offset="1" stop-color="#4a9de8" />
+      </linearGradient>
+      <linearGradient id="qg-pink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe2ec" /><stop offset="1" stop-color="#ff86ab" />
+      </linearGradient>
+      <linearGradient id="qg-purple" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#efe2ff" /><stop offset="1" stop-color="#9c74e6" />
+      </linearGradient>
+      <linearGradient id="qg-cream" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffdf6" /><stop offset="1" stop-color="#ffe6ae" />
+      </linearGradient>
+    </defs>
+
+    <!-- 成长总览：三根胖柱子 + 小星星 -->
+    <symbol id="qi-overview" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29" rx="12" ry="2" fill="#0b3a6f" opacity=".13" />
+      <rect x="3.5" y="17" width="7" height="11" rx="3.5" fill="url(#qg-blue)" />
+      <rect x="12.5" y="11" width="7" height="17" rx="3.5" fill="url(#qg-mint)" />
+      <rect x="21.5" y="5.5" width="7" height="22.5" rx="3.5" fill="url(#qg-gold)" />
+      <ellipse cx="5.6" cy="20" rx="1.4" ry="2.8" fill="#fff" opacity=".6" />
+      <ellipse cx="14.6" cy="14" rx="1.4" ry="3.2" fill="#fff" opacity=".6" />
+      <ellipse cx="23.6" cy="8.5" rx="1.4" ry="3.2" fill="#fff" opacity=".65" />
+      <path d="M16 1.6l1 2.2 2.4.3-1.8 1.7.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="url(#qg-gold)" />
+    </symbol>
+
+    <!-- 任务管理：圆角剪贴板 -->
+    <symbol id="qi-tasks" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="11" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <rect x="5" y="5" width="22" height="24" rx="6" fill="url(#qg-mint)" />
+      <rect x="11" y="2.5" width="10" height="6" rx="3" fill="url(#qg-gold)" />
+      <rect x="8.5" y="12" width="15" height="14" rx="4" fill="#fff" opacity=".92" />
+      <path d="M11.6 18.4l3.1 3.1 5.8-6" fill="none" stroke="#4cc785" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="9" cy="8.5" rx="3" ry="1.5" fill="#fff" opacity=".5" />
+    </symbol>
+
+    <!-- 审核中心：胖圆牌 + 白勾 -->
+    <symbol id="qi-review" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="11" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <circle cx="16" cy="16" r="13" fill="url(#qg-blue)" />
+      <circle cx="16" cy="16" r="9.8" fill="#fff" opacity=".2" />
+      <path d="M9.4 16.3l4.4 4.4 8.8-9.2" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="11" cy="8" rx="5" ry="2.4" fill="#fff" opacity=".55" />
+    </symbol>
+
+    <!-- 快乐超市：条纹遮阳篷小店 -->
+    <symbol id="qi-shop" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="12" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <rect x="4.5" y="13" width="23" height="16" rx="5" fill="url(#qg-cream)" />
+      <path d="M3 13.5C3 8 8 4.5 16 4.5s13 3.5 13 9v2.5a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 16z" fill="url(#qg-pink)" />
+      <path d="M10 6.8v9.7M16 4.8v11.7M22 6.8v9.7" stroke="#fff" stroke-width="2.2" opacity=".75" stroke-linecap="round" />
+      <rect x="12.5" y="20" width="7" height="9" rx="2.6" fill="url(#qg-mint)" />
+      <circle cx="17.4" cy="24.4" r="1" fill="#fff" />
+      <ellipse cx="8" cy="15.5" rx="2.4" ry="1.1" fill="#fff" opacity=".65" />
+    </symbol>
+
+    <!-- 星币转轮：金色胖五角星（呼应 logo 中心） -->
+    <symbol id="qi-chest" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="10" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <path d="M16 3.2l3.7 7.7 8.4 1.2-6.1 5.9 1.5 8.4L16 22.4l-7.5 4 1.5-8.4-6.1-5.9 8.4-1.2z" fill="url(#qg-gold)" stroke="#ffc44d" stroke-width="2.2" stroke-linejoin="round" />
+      <ellipse cx="12.2" cy="11" rx="3" ry="1.8" fill="#fff" opacity=".7" transform="rotate(-28 12.2 11)" />
+      <path d="M27 3l.7 1.6 1.7.2-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.2z" fill="url(#qg-gold)" />
+      <circle cx="5" cy="25" r="1.5" fill="url(#qg-gold)" />
+    </symbol>
+
+    <!-- 奖品兑换：蝴蝶结礼物盒 -->
+    <symbol id="qi-vouchers" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="11" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <rect x="5" y="13" width="22" height="15" rx="4.5" fill="url(#qg-pink)" />
+      <rect x="3.5" y="9" width="25" height="6.5" rx="3.2" fill="url(#qg-purple)" />
+      <rect x="14" y="9" width="4" height="19" rx="2" fill="#fff" opacity=".9" />
+      <path d="M16 9c-4.5-5-9.5-1.5-5.2 1.2z" fill="url(#qg-gold)" />
+      <path d="M16 9c4.5-5 9.5-1.5 5.2 1.2z" fill="url(#qg-gold)" />
+      <circle cx="16" cy="9" r="2.1" fill="url(#qg-gold)" />
+      <ellipse cx="8.5" cy="11" rx="3" ry="1.2" fill="#fff" opacity=".55" />
+    </symbol>
+
+    <!-- 美好回忆：彩虹 + 胖云（呼应 logo） -->
+    <symbol id="qi-memories" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="28" rx="12" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <path d="M4.5 23a11.5 11.5 0 0 1 23 0" fill="none" stroke="url(#qg-pink)" stroke-width="3.4" stroke-linecap="round" />
+      <path d="M8 23a8 8 0 0 1 16 0" fill="none" stroke="url(#qg-gold)" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M11.5 23a4.5 4.5 0 0 1 9 0" fill="none" stroke="url(#qg-mint)" stroke-width="3" stroke-linecap="round" />
+      <circle cx="6.5" cy="22.5" r="3.6" fill="#fff" />
+      <circle cx="25.5" cy="22.5" r="3.6" fill="#fff" />
+      <circle cx="9.6" cy="24" r="2.8" fill="#fff" />
+      <circle cx="22.4" cy="24" r="2.8" fill="#fff" />
+      <ellipse cx="12" cy="8" rx="3" ry="1.4" fill="#fff" opacity=".6" />
+    </symbol>
+
+    <!-- 设置：花瓣齿轮 -->
+    <symbol id="qi-settings" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="10" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <g fill="url(#qg-blue)">
+        <circle cx="16" cy="5.2" r="4.3" /><circle cx="25.4" cy="9.6" r="4.3" />
+        <circle cx="25.4" cy="22.4" r="4.3" /><circle cx="16" cy="26.8" r="4.3" />
+        <circle cx="6.6" cy="22.4" r="4.3" /><circle cx="6.6" cy="9.6" r="4.3" />
+        <circle cx="16" cy="16" r="8.4" />
+      </g>
+      <circle cx="16" cy="16" r="4.2" fill="#fff" opacity=".92" />
+      <circle cx="12.6" cy="11.6" r="2" fill="#fff" opacity=".55" />
+    </symbol>
+
+    <!-- 成长首页：云朵小屋 -->
+    <symbol id="qi-home" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="12" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <path d="M16 3.5L3.6 14a2.2 2.2 0 0 0 1.4 3.9h22a2.2 2.2 0 0 0 1.4-3.9z" fill="url(#qg-pink)" stroke="#ff86ab" stroke-width="1.4" stroke-linejoin="round" />
+      <rect x="6.5" y="16" width="19" height="12" rx="4" fill="url(#qg-cream)" />
+      <rect x="13.4" y="20" width="6.2" height="8" rx="2.6" fill="url(#qg-mint)" />
+      <circle cx="17.5" cy="24" r=".9" fill="#fff" />
+      <ellipse cx="10" cy="19" rx="2.4" ry="1.3" fill="#fff" opacity=".6" />
+    </symbol>
+
+    <!-- 每日打卡：圆角日历 -->
+    <symbol id="qi-daily" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="11" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <rect x="4" y="6" width="24" height="22" rx="5" fill="url(#qg-blue)" />
+      <path d="M4 11a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v2H4z" fill="url(#qg-pink)" />
+      <rect x="9" y="3" width="3.4" height="7" rx="1.7" fill="url(#qg-gold)" />
+      <rect x="19.6" y="3" width="3.4" height="7" rx="1.7" fill="url(#qg-gold)" />
+      <path d="M10.6 20.4l3.4 3.4 7.2-7.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="10" cy="9" rx="4" ry="1.5" fill="#fff" opacity=".5" />
+    </symbol>
+
+    <!-- 我的设置（原「我的乐园」）：圆脸笑脸 -->
+    <symbol id="qi-me" viewBox="0 0 32 32">
+      <ellipse cx="16" cy="29.5" rx="11" ry="1.8" fill="#0b3a6f" opacity=".12" />
+      <circle cx="16" cy="16" r="13" fill="url(#qg-gold)" />
+      <circle cx="11.6" cy="14" r="1.9" fill="#8a4b00" />
+      <circle cx="20.4" cy="14" r="1.9" fill="#8a4b00" />
+      <path d="M11 20.2c1.6 3 8.4 3 10 0" fill="none" stroke="#8a4b00" stroke-width="2.2" stroke-linecap="round" />
+      <circle cx="8.4" cy="19" r="2" fill="#ff8fb0" opacity=".85" />
+      <circle cx="23.6" cy="19" r="2" fill="#ff8fb0" opacity=".85" />
+      <ellipse cx="11" cy="8" rx="4.6" ry="2.4" fill="#fff" opacity=".6" />
+    </symbol>
+  </svg>
+
+  <div id="app"></div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-inner" id="modalInner"></div>
+    </div>
+  </div>
+
+  <aside class="demo-panel" id="demoPanel">
+    <h4>快乐童年 · 演示控制台</h4>
+    <div class="row"><span>当前端口</span><span id="demoRoleText">—</span></div>
+    <div class="row"><span>切换端口</span><span><a href="?role=child">孩子端</a> · <a href="?role=parent">家长端</a></span></div>
+    <div class="row"><span>本端主题</span><span class="theme-dots" id="demoThemes"></span></div>
+    <div class="row"><span>数据同步</span><span id="demoSyncText">—</span></div>
+    <div class="row"><span>当前版本</span><span id="demoVersionText">—</span></div>
+    <div class="row"><button class="btn btn-ghost btn-sm" id="checkUpdateBtn">检查更新</button><button class="btn btn-ghost btn-sm" id="simulateUpdateBtn">模拟新版本</button></div>
+  </aside>
+
+  <input type="file" id="memoryUpload" accept="image/*" class="hidden" />
+  <input type="file" id="childAvatarUpload" accept="image/*" class="hidden" />
+
+  <script src="apk-bootstrap.js?v=1.93.0"></script>
+  <script src="vendor/photo-drag.js?v=1.93.0"></script>
+  <!-- v1.73.0：hls.js 软解兜底（.m3u8 / MSE）；硬解仍走原生 <video> -->
+  <script src="vendor/hls.min.js?v=1.93.0"></script>
+  <!-- v1.93.0：本机片源引擎（静态站点 / 主屏幕 Web App 无电脑服务端时，直接连 Emby / Jellyfin） -->
+  <script src="local-popcorn.js?v=1.93.0"></script>
+  <!-- v1.76.0：爆米花影院模块（暴露 window.Popcorn，由 app.js 调用） -->
+  <script src="popcorn.js?v=1.93.0"></script>
+  <script src="app.js?v=1.93.0"></script>
+
+  <script>
+    // v1.67.0：只在这两个条件下注册离线缓存——
+    //   https（公网托管 / iPad 装成 App 后）才有安全上下文；
+    //   局域网 http 与本地 node 服务不注册，行为与以前完全一致。
+    if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js?v=1.93.0').catch(function () { /* 静默 */ });
+      });
+    }
+  </script>
+</body>
+</html>
