@@ -1,0 +1,90 @@
+name: 构建 iOS 安装包
+
+# 免费方案：GitHub 提供 macOS 机器，在这里跑 Xcode 编译，产出 .ipa 供下载。
+# 触发：网页上点「Run workflow」，或推到 main 分支且 iOS 相关文件有改动。
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（文件名用）'
+        required: false
+        default: '1.93.0'
+  push:
+    branches: [main]
+    paths:
+      - 'ios-build/**'
+      - 'app.js'
+      - 'styles.css'
+      - 'index.html'
+      - 'popcorn.js'
+      - 'popcorn.css'
+      - 'local-popcorn.js'
+      - 'assets/**'
+      - 'vendor/**'
+      - 'tools/build-dist.py'
+      - 'tools/make-ios-assets.py'
+      - '.github/workflows/ios-build.yml'
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - name: 取出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 同步网页资源
+        run: |
+          cd ios-build
+          bash sync-web.sh
+          npm install --no-audit --no-fund
+          # v1.93.0：仓库里不再提交 App/public，每次从最新 www 重新生成，
+          # 避免 ipa 里还是旧版网页。
+          rm -rf ios/App/App/public
+          npx cap copy ios
+          python3 ../tools/make-ios-assets.py || true
+
+      - name: 安装 CocoaPods 依赖
+        run: |
+          cd ios-build/ios/App
+          pod install --repo-update
+
+      - name: 编译（不签名）
+        run: |
+          cd ios-build/ios/App
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: 打包 .ipa
+        run: |
+          set -euo pipefail
+          APP="ios-build/ios/App/build/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP" || { echo "没找到 App.app，编译失败"; exit 1; }
+          PKG="$(mktemp -d)"
+          mkdir -p "$PKG/Payload"
+          cp -R "$APP" "$PKG/Payload/"
+          cd "$PKG"
+          V="${{ github.event.inputs.version || '1.68.0' }}"
+          ditto -c -k --sequesterRsrc --keepParent Payload "$GITHUB_WORKSPACE/HappyChildhood-$V-unsigned.ipa"
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: HappyChildhood-ipa
+          path: HappyChildhood-*-unsigned.ipa
+          retention-days: 30

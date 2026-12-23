@@ -1,0 +1,10 @@
+{
+	"appId": "com.happychildhood.app",
+	"appName": "快乐童年",
+	"webDir": "www",
+	"ios": {
+		"contentInset": "never",
+		"limitsNavigationsToAppBoundDomains": false
+	},
+	"packageClassList": []
+}

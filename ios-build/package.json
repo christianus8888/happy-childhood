@@ -1,0 +1,13 @@
+{
+  "name": "happychildhood-ios",
+  "version": "1.93.0",
+  "private": true,
+  "description": "快乐童年 iOS 原生壳（WKWebView + 本地资源）",
+  "dependencies": {
+    "@capacitor/core": "6.2.0",
+    "@capacitor/ios": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0"
+  }
+}
